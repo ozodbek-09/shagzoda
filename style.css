@@ -1,0 +1,65 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    background: radial-gradient(circle at center, #ffb6c1, #ff4d88, #33001a);
+    font-family: 'Segoe Script', cursive;
+    color: #fff;
+}
+
+/* Yurak urish effektli matn */
+.text-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 800px;
+    text-align: center;
+    font-size: clamp(16px, 2.2vw, 24px);
+    line-height: 1.7em;
+    text-shadow: 0 0 10px #fff, 0 0 25px #ff3e6e;
+    opacity: 0;
+    animation: fadeIn 18s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.text-box::after {
+    content: "💓";
+    display: block;
+    font-size: 2em;
+    margin-top: 15px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
